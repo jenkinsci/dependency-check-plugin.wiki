@@ -37,6 +37,12 @@ By 2018, Dependency-Check incorporated 20 analyzers, had 36 external dependencie
 
 In 2019 with the release of Dependency-Check v5.0.0, the original design was no longer viable. There was no escaping the need to rewrite and start from scratch. Jar-hell could no longer be mitigated. Modern versions of Jenkins had more restrictions on library usage, and downstream dependencies used by Dependency-Check v5 and its analyzers were now violating API compatibility with Jenkins. With the current design, specific analyzers would need to be permanently disabled to prevent runtime exceptions. In short, the plugin would need to be intentionally crippled to keep functioning.
 
+## Current Design
+
+In v5 of the Jenkins plugin, the global tool configuration mechanism is used to manage one or more versions of Dependency-Check. This same facility is used to manage JDKs, Maven, Ant and other external tool installations. The display of available versions to install, the downloading and extraction of the various Dependency-Check versions, is completely handled by Jenkins, not the plugin. The plugin uses a Jenkins mechanism to create a new external process which runs dependency-check.sh or dependency-check.bat (depending on platform). Since it's a new JVM process, library conflicts that existed in previous versions of the plugin are no longer an issue. It also allowed the Jenkins plugin to be greatly simplified. Instead of recreating the functionality of the CLI, the Jenkins plugin now uses the CLI. This approach is similar to how current commercial SCA tools work.
+
+Also in v5, the publisher, which was previously powered by analysis-core, was replaced by code ported from the [Dependency-Track Jenkins plugin](https://plugins.jenkins.io/dependency-track). The new publisher has REST endpoints, is interactive, and no longer consists of multiple static pages.
+
 ## Implementation Recommendations
 
 Historically, the Dependency-Check team has always recommended using native build plugins (i.e. Gradle, Maven, or SBT plugin), followed by the command-line interface (CLI), followed by the Jenkins plugin builder. Analyzing with the Jenkins plugin was always viewed as a convenience as the CLI offered much more functionality and was more capable. 
