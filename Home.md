@@ -1,1 +1,4 @@
-Welcome to the dependency-check-plugin wiki!
+Official Wiki:
+https://plugins.jenkins.io/dependency-check-jenkins-plugin
+
+
